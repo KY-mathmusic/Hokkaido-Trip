@@ -1,0 +1,431 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 Hokkaido Trip</title>
+<meta name="claude:search" content="Day-by-day visual itinerary for a 12-day winter trip from Singapore through Sapporo, Asahikawa, Otaru, Hakodate, Aomori, Sendai and Tokyo in February, timed around snow festivals. A schematic route map sits beside expandable daily timelines with meals, sights, listed costs in yen and the specific bus or train departure to catch for each leg. Cool snow-and-indigo look with a lantern-amber accent. Also called a travel plan or trip timeline.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: header, a list of services to catch, sticky day chips, then a sticky north-to-south route map beside stacked day timelines (single column on phones). */
+:root{
+  --bg:#EEF3F6; --surface:#FFFFFF; --fg:#13202D; --muted:#5A6B7B; --line:#D3DDE5;
+  --accent:#B4530A; --accent-soft:#FBE9D3; --ink:#1F3A5C;
+  --travel:#5C7088; --eat:#B4530A; --see:#1B7A74; --fly:#3A4FA3; --stay:#7A5C8A;
+  --display:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1620; --surface:#15222F; --fg:#E5EDF4; --muted:#93A4B5; --line:#26374A;
+  --accent:#F2A94E; --accent-soft:#3A2A14; --ink:#9CC0EA;
+  --travel:#8FA5BD; --eat:#F2A94E; --see:#5CC8BF; --fly:#8FA2F0; --stay:#C3A0D6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1620; --surface:#15222F; --fg:#E5EDF4; --muted:#93A4B5; --line:#26374A;
+  --accent:#F2A94E; --accent-soft:#3A2A14; --ink:#9CC0EA;
+  --travel:#8FA5BD; --eat:#F2A94E; --see:#5CC8BF; --fly:#8FA2F0; --stay:#C3A0D6; color-scheme:dark}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 20px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,48px);line-height:1.1;margin:6px 0 10px;text-wrap:balance}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:14px}
+.facts b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:5px 10px;font:500 12px var(--mono);cursor:pointer;min-width:58px;text-align:center}
+.chip small{display:block;font-size:10px;color:var(--muted)}
+.chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-current="true"] small{color:var(--bg);opacity:.8}
+.chip:focus-visible,.dayhead:focus-visible,.must a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;padding-block:24px 56px;align-items:start}
+.mapcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.mapbox h2{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 190px)}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0}
+.cost{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+.cost h2{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.cost dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.cost dt{color:var(--muted)} .cost dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.days{display:flex;flex-direction:column;gap:14px;min-width:0}
+.must{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.must h2{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.must ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.must li{border-bottom:1px solid var(--line)}
+.must a{display:grid;grid-template-columns:62px 112px minmax(0,1fr);gap:0 10px;padding:7px 0;color:var(--fg);text-decoration:none;align-items:baseline}
+.must a:hover .ms{text-decoration:underline}
+.must .md{font:400 11px var(--mono);color:var(--muted)}
+.must .mt{font:500 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+.must .mt.chk{color:var(--muted)}
+.must .ms{font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.must .ms small{display:block;font-size:12px;color:var(--muted)}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
+.day.active{border-color:var(--ink)}
+.dayhead{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dnum{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:var(--ink);min-width:36px;text-align:center}
+.dnum small{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dtitle{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.25}
+.dmeta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
+.fest{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 6px;font-weight:700;font-size:12px}
+.dcost{font:500 12px var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.caret{display:inline-block;transition:transform .15s}
+.day.open .caret{transform:rotate(90deg)}
+.tl{list-style:none;margin:0;padding:0 16px 14px 16px;display:none}
+.day.open .tl{display:block}
+.row{display:grid;grid-template-columns:92px 14px minmax(0,1fr) auto;gap:0 10px;padding:6px 0;position:relative}
+.time{font:400 12px var(--mono);color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--c);justify-self:center;position:relative;z-index:1}
+.row::before{content:"";position:absolute;left:calc(92px + 10px + 6px);top:0;bottom:0;width:2px;background:var(--line)}
+.row:first-child::before{top:12px} .row:last-child::before{bottom:calc(100% - 14px)}
+.what{min-width:0;overflow-wrap:anywhere}
+.what em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.row.t .what{color:var(--muted);font-size:14px}
+.row.t .dot{width:6px;height:6px;margin-top:8px}
+.catch{display:block;margin-top:5px;padding:5px 9px;border-radius:6px;background:var(--accent-soft);color:var(--fg);font-size:13px;line-height:1.45;border-left:3px solid var(--accent)}
+.catch b{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-right:7px;color:var(--accent)}
+.catch.check{background:transparent;border:1px dashed var(--line);border-left:3px dashed var(--muted)}
+.catch.check b{color:var(--muted)}
+.price{font:500 12px var(--mono);color:var(--fg);padding-top:2px;text-align:right;white-space:nowrap}
+.price.free{color:var(--see)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+.legend .ck{display:inline-block;width:22px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.legend .ck.take{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.legend .ck.chk{border:1px dashed var(--muted)}
+.keynote{margin:6px 0 0;font-size:12px;color:var(--muted);max-width:80ch}
+@media (max-width:820px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .mapcol{position:static}
+  svg{max-height:none;max-width:320px;margin:0 auto}
+  .row{grid-template-columns:78px 14px minmax(0,1fr)}
+  .row::before{left:calc(78px + 10px + 6px)}
+  .price{grid-column:3;text-align:left;padding-top:0}
+  .dayhead{grid-template-columns:auto minmax(0,1fr)} .dcost{grid-column:2;text-align:left}
+  .must a{grid-template-columns:56px 86px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">8 – 19 February 2027 · Singapore to Singapore</div>
+  <h1>2027 Hokkaido Trip</h1>
+  <p class="lede">Twelve days down the snow country from Sapporo to Tokyo, with the bus or train to catch for each leg.</p>
+  <div class="facts">
+    <span><b>12</b> days</span>
+    <span><b>5</b> winter festivals</span>
+    <span><b>5</b> overnight cities</span>
+    <span><b>S$1,529.8</b> flights</span>
+  </div>
+</header>
+
+<nav><div class="wrap"><div class="chips" id="chips" role="tablist" aria-label="Days"></div></div></nav>
+
+<main class="wrap">
+  <aside class="mapcol">
+    <div class="mapbox">
+      <h2>Route · Day <span id="mapday">1</span></h2>
+      <svg id="map" viewBox="0 0 300 650" role="img" aria-label="North to south route map from Asahikawa to Tokyo"></svg>
+      <p class="note">Schematic. North–south distances are to scale; east–west is stretched.</p>
+    </div>
+    <div class="cost">
+      <h2>Costs</h2>
+      <dl>
+        <dt>Flights SIN–HND–CTS</dt><dd>S$1,529.8</dd>
+        <dt>Train and Shinkansen fares</dt><dd id="rail"></dd>
+        <dt>Entry, tours, activities</dt><dd id="acts"></dd>
+      </dl>
+      <p class="note">Activity prices come from your sheet. Rail fares are researched estimates and not in the sheet. Taxis, hotels, meals and local buses are not priced. The Day 12 flight shows no fare.</p>
+    </div>
+  </aside>
+
+  <section class="days" aria-label="Daily timeline">
+    <div class="must">
+      <h2>Services to catch</h2>
+      <ul id="must"></ul>
+      <p class="keynote">Your sheet leaves some slack before each of these, so the slot times below start earlier than the departure. Times come from the timetables I could find, some from earlier seasons: recheck them on Eki-net or the operator's site before you travel. A ◆ train does not run every day.</p>
+    </div>
+    <div class="legend" style="--c:0">
+      <span style="--c:var(--fly)"><i></i>Flight</span>
+      <span style="--c:var(--travel)"><i></i>Travel</span>
+      <span style="--c:var(--eat)"><i></i>Food</span>
+      <span style="--c:var(--see)"><i></i>Explore</span>
+      <span style="--c:var(--stay)"><i></i>Hotel</span>
+      <span><span class="ck take"></span>Take: departure found on a timetable</span>
+      <span><span class="ck chk"></span>Check: earlier season or not confirmed</span>
+    </div>
+    <div id="days" class="days"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  /* Row: [time, type, text, price, note, "rail"?, catch?]. Catch text starts with T| (take) or C| (check). */
+  var D=[
+  {n:1,date:"Mon 8 Feb",stay:"Sapporo",title:"Fly in, Sapporo Snow Festival",fest:"Sapporo Snow Festival",route:["Sapporo"],rows:[
+   ["0220–0955","f","Flight Singapore → Tokyo Haneda","$1,529.8 SGD","6h 35m flight"],
+   ["0950–1130","t","Transfer at Haneda","","1h 40m transfer","","C|About 1h 35m between landing and the next flight. Clear immigration, collect bags and re-check quickly."],
+   ["1130–1310","f","Flight Tokyo → Sapporo New Chitose","","1h 40m flight"],
+   ["1310–1430","t","Clear New Chitose Airport"],
+   ["1430–1500","t","Airport to hotel (hotel to be chosen)","","","","C|JR Rapid Airport to Sapporo Station, about 40 min, then walk to the hotel."],
+   ["1500–1530","h","Check in"],
+   ["1530–1545","t","Walk to Sapporo Clock Tower"],
+   ["1545–1715","x","Odori Park, Sapporo TV Tower, Clock Tower","Free"],
+   ["1715–1730","t","Walk to Tanukikoji Shopping Street"],
+   ["1730–1830","e","Dinner at Tanukikoji Shopping Street"],
+   ["1830–2000","x","Sapporo Snow Festival","Free","Runs 4–11 Feb"],
+   ["2000–2030","t","Back to hotel"]]},
+  {n:2,date:"Tue 9 Feb",stay:"Asahikawa",title:"Farm Tomita, Biei and the Blue Pond",route:["Sapporo","Tomita","Biei","Asahikawa"],rows:[
+   ["0800–1030","t","Sapporo → Farm Tomita","","2h 30m by taxi","","C|Book the taxi or a private transfer in advance. It is about 114 km, roughly 2 hours in good conditions."],
+   ["1030–1230","x","Breakfast and Farm Tomita","Free","Some facilities close in winter; check the farm's winter page"],
+   ["1230–1330","t","Farm Tomita → Biei","","1h train","","C|25 min walk to Naka-Furano Station, then the JR Furano Line, about 30 min to Biei. I could not find the winter timetable; aim for a train around 13:00."],
+   ["1330–1430","e","Lunch in Biei"],
+   ["1430–1630","x","Patchwork Road","Free","Taxi between viewpoints","","C|Book a taxi from Biei Station for the afternoon."],
+   ["1630–1700","t","Biei → Shirogane Blue Pond","","25m taxi","","C|Pre-book the taxi from Biei. The Dohoku Bus has no departure between 15:34 and 17:15."],
+   ["1700–1730","x","Shirogane Blue Pond","Free","Lit up after dark"],
+   ["1730–1740","t","Blue Pond → Shirahige Waterfall","","5m bus","","T|Dohoku Bus (route 39 or 42) leaves the Blue Pond stop at 17:37 and reaches Shirogane Onsen at 17:41. It is the last bus on this leg."],
+   ["1740–1800","x","Shirahige Waterfall","Free"],
+   ["1800–1930","t","Waterfall → Asahikawa","","1h taxi","","C|Pre-book a taxi from Shirogane Onsen. Fallback: the last Dohoku Bus leaves Shirogane Onsen at 18:02 and reaches Biei at 18:30, then a train to Asahikawa (not confirmed)."],
+   ["1930–2030","e","Dinner in Asahikawa"],
+   ["2030–2100","t","Back to hotel"]]},
+  {n:3,date:"Wed 10 Feb",stay:"Sapporo",title:"Asahiyama Zoo, then back to Sapporo",fest:"Asahikawa Winter Festival",route:["Asahikawa","Sapporo"],rows:[
+   ["0830–0915","e","Breakfast in Asahikawa"],
+   ["0915–1030","t","Asahikawa → Asahiyama Zoo","","40m bus","","C|Asahikawa Denkikido bus 41 from stop 6 at the station: 09:40, arrives 10:22. Back-up: bus 47 at 09:55, arrives 10:34. Fare about ¥500. Winter 2025–26 timetable; the zoo opens 10:30."],
+   ["1030–1300","x","Asahiyama Zoo","¥1,000","Winter hours 10:30–15:30"],
+   ["1300–1400","t","Zoo → Asahikawa Winter Festival","","45m bus","","C|Bus 47 from the zoo at 13:10 arrives at Asahikawa Station at 13:50. Bus 41 at 12:40 arrives 13:23. Same 2025–26 timetable."],
+   ["1400–1500","e","Lunch in Asahikawa"],
+   ["1500–1800","x","Asahikawa Winter Festival","Free","6–11 Feb, riverside site by Asahibashi"],
+   ["1800–1830","h","Check out"],
+   ["1830–2000","t","Asahikawa → Sapporo, dinner on the train","¥5,440","1h 30m train","rail","C|Limited Express Kamui or Lilac, about 1h 25m. Reserve a departure after 18:30."],
+   ["2000–2030","h","Check in"]]},
+  {n:4,date:"Thu 11 Feb",stay:"Sapporo",title:"Beer museum and Otaru canal",fest:"Otaru Snow Light Path",route:["Sapporo","Otaru","Sapporo"],rows:[
+   ["0900–0930","t","Hotel → Nijo Market","","15m train"],
+   ["0930–1030","e","Breakfast at Nijo Market"],
+   ["1030–1100","t","Nijo Market → Sapporo Beer Museum","","30m train"],
+   ["1100–1200","x","Sapporo Beer Museum","¥1,000"],
+   ["1200–1330","t","Beer Museum → Otaru station","¥800","1h 20m train","rail","C|JR Rapid Airport from Sapporo Station, about 30–34 min (local about 46 min)."],
+   ["1330–1430","e","Lunch at Sankaku Market"],
+   ["1430–1445","t","Walk to Otaru Canal Cruise","","10m walk"],
+   ["1445–1530","x","Otaru Canal Cruise","¥1,800","40m boat","","C|Winter sailing times follow sunset and can be cancelled for snow or wind. Confirm the time when you book."],
+   ["1530–1600","t","Walk to Music Box Museum","","15m walk"],
+   ["1600–1700","x","Music Box Museum and Steam Clock","Free"],
+   ["1700–1800","e","Explore and dine on Sakaimachi Street"],
+   ["1800–1900","x","Otaru Snow Light Path","Free","6–13 Feb, lit about 17:00–21:00. 11 Feb is a public holiday, so expect crowds"],
+   ["1900–2000","t","Otaru → hotel","¥800","40m train","rail","C|JR Rapid Airport or a local train to Sapporo, about every 15–30 min."]]},
+  {n:5,date:"Fri 12 Feb",stay:"Aomori",title:"Sapporo to Hakodate to Aomori",route:["Sapporo","Hakodate","Aomori"],rows:[
+   ["0900–0915","t","Hotel → Tanukikoji Shopping Street","","10m train"],
+   ["0915–1015","e","Breakfast at Tanukikoji"],
+   ["1015–1100","t","Tanukikoji → hotel","","30m train"],
+   ["1100–1145","h","Check out"],
+   ["1145–1615","t","Hotel → Hakodate, lunch on the train","¥9,770","4h train","rail","T|Limited Express Hokuto 12: Sapporo 12:09 → Hakodate 16:08 (3h 59m). Reserve a seat."],
+   ["1615–1645","t","To Goryokaku Park","","30m taxi","","C|Taxi from Hakodate Station. Use the station lockers for your bags."],
+   ["1645–1745","x","Goryokaku Park"],
+   ["1745–1845","e","Dinner near Goryokaku Park"],
+   ["1845–1900","t","To Mt Hakodate Ropeway","","10m taxi"],
+   ["1900–1930","x","Mt Hakodate Ropeway","¥1,800"],
+   ["1930–2015","t","Ropeway → Shin-Hakodate-Hokuto station","","40m taxi","","C|Be at the station by about 20:15. The Shinkansen below leaves at 20:43."],
+   ["2015–2200","t","Hakodate → Aomori","¥8,050","1h 15m Shinkansen","rail","T|Hayate 98: Shin-Hakodate-Hokuto 20:43 → Shin-Aomori 21:45, then about 7 min to Aomori. All seats reserved. It is the last train I found."],
+   ["2200–2230","h","Check in"]]},
+  {n:6,date:"Sat 13 Feb",stay:"Aomori",title:"Tsugaru stove train and Hirosaki",fest:"Hirosaki Snow Lantern Festival",route:["Aomori","Tsugaru","Hirosaki","Aomori"],rows:[
+   ["0800–0815","t","Walk to Gyosai Centre","","5m walk"],
+   ["0815–0915","e","Make your own Nokke-don breakfast","¥2,000"],
+   ["0915–1100","t","Gyosai Centre → Tsugaru-Goshogawara station","¥1,500","1h 30m train","rail","C|JR Ou Line to Kawabe, then the Gono Line. On the timetable I found, the Gono Line leaves Kawabe at 10:37, then not until 12:56 (Aug 2025 edition). Don't miss the 10:37 and check the current timetable."],
+   ["1100–1200","t","Buffer time","","Stove train leaves 1200"],
+   ["1200–1244","t","Tsugaru-Goshogawara → Tsugaru-Nakasato","¥1,870","44m stove train","rail","T|Tsugaru Railway stove train 12:00 → 12:44 (others 09:35 and 14:40). The stove-seat surcharge, ¥500–1,000, is probably on top of this fare."],
+   ["1244–1337","e","Lunch at Tsugaru-Nakasato station"],
+   ["1337–1421","t","Tsugaru-Nakasato → Tsugaru-Goshogawara","¥1,870","44m train","rail","T|Return train 13:37 → 14:21 (others 10:53 and 15:54)."],
+   ["1421–1545","t","Tsugaru-Goshogawara → Hirosaki Castle","¥800","1h 15m train","rail","C|Gono Line to Kawabe, then the Ou Line to Hirosaki. Gono trains are about 2 hours apart, so find the first departure after 14:21."],
+   ["1545–1730","x","Hirosaki Castle Snow Lantern Festival","Free","10–14 Feb. The area around the castle keep is a construction site this year"],
+   ["1730–1830","e","Dinner near Hirosaki Castle"],
+   ["1830–2000","t","Hirosaki → hotel","¥850","1h 15m train","rail"]]},
+  {n:7,date:"Sun 14 Feb",stay:"Aomori",title:"Hakkoda ropeway and Aomori's winter lights",route:["Aomori","Hakkoda","Aomori"],rows:[
+   ["0830–0900","e","Breakfast in Aomori"],
+   ["0900–1045","t","Aomori → Hakkoda Ropeway","","1h 15m bus","","C|JR Bus Tohoku Hakkoda-go: Aomori Station 09:20 (Shin-Aomori 09:40), ropeway station 10:45. That is last winter's timetable. One source says you must reserve online to board at Aomori, another says no reservation; confirm."],
+   ["1045–1215","x","Hakkoda Ropeway","¥2,500","Winter last car up 15:40"],
+   ["1215–1315","e","Lunch near Hakkoda Ropeway"],
+   ["1315–1445","t","Ropeway → A-Factory","","1h bus","","T|Hakkoda-go from the ropeway station 13:43, reaching Aomori Station 14:38. The next and last is 15:03, reaching 15:58."],
+   ["1445–1530","x","A-Factory","Free"],
+   ["1530–1545","t","Walk to Nebuta Museum","","5m walk"],
+   ["1545–1630","x","Nebuta Museum"],
+   ["1630–1730","x","Aomori Winter Wonderland","Free","Pageant of Light and Paper, 4–9 pm, by Aomori Station and A-Factory"],
+   ["1730–1830","e","Dinner in Aomori"],
+   ["1830–1900","t","Back to hotel"]]},
+  {n:8,date:"Mon 15 Feb",stay:"Sendai",title:"Aomori to Sendai",route:["Aomori","Sendai"],rows:[
+   ["0830–0900","h","Check out"],
+   ["0900–1115","t","Aomori → Sendai, breakfast on the train","¥11,640","2h Shinkansen","rail","C|Hayabusa from Shin-Aomori: 09:10◆ or 09:31◆ (arrive Sendai about 10:50 or 11:11), or 09:53 (about 11:33). ◆ trains do not run every day, so check 15 Feb. Allow about 7 min from Aomori to Shin-Aomori."],
+   ["1115–1145","h","Check in","","Early arrival may only allow a bag drop"],
+   ["1145–1215","t","Walk to Sunmall Ichibancho","","10m walk"],
+   ["1215–1315","e","Lunch at Sunmall Ichibancho"],
+   ["1315–1345","t","To Zuihoden","","20m bus"],
+   ["1345–1500","x","Zuihoden","¥570"],
+   ["1500–1530","t","Walk to Sendai Castle Ruins","","20m walk"],
+   ["1530–1700","x","Sendai Castle Ruins","Free"],
+   ["1700–1730","t","To Jozenji-dori Avenue","","30m train"],
+   ["1730–1930","e","Dinner and stroll on Jozenji-dori Avenue"],
+   ["1930–1945","t","Back to hotel","","10m bus"]]},
+  {n:9,date:"Tue 16 Feb",stay:"Tokyo",title:"Matsushima Bay, then Tokyo",route:["Sendai","Matsushima","Sendai","Tokyo"],rows:[
+   ["0830–0900","e","Breakfast in Sendai"],
+   ["0900–1000","t","Sendai → Matsushima Pier","","40m train","","C|JR Senseki Line to Matsushima-Kaigan, about 40 min, ¥420. The pier is a short walk."],
+   ["1000–1100","x","Matsushima Bay Cruise","¥1,500","About 50 min","","C|Confirm the winter sailing times for the 10:00 boat."],
+   ["1100–1230","x","Entsuin and Zuiganji Temples","¥1,500"],
+   ["1230–1330","e","Lunch at Matsushima Bay (oysters)"],
+   ["1330–1530","x","Fukuurabashi Bridge","Free"],
+   ["1530–1630","t","Back to Sendai","","40m train"],
+   ["1630–1730","e","Dinner in Sendai"],
+   ["1730–1915","t","Sendai → Tokyo","¥11,500","1h 30m Shinkansen","rail","T|Hayabusa or Komachi 17:32 (daily), about 1h 37m, arriving Tokyo near 19:10. Alternatives: Hayabusa 17:10 or Yamabiko 17:24."],
+   ["1915–1945","h","Check in"]]},
+  {n:10,date:"Wed 17 Feb",stay:"Tokyo",title:"Tsukiji, Asakusa and a sumo show",route:["Tokyo"],rows:[
+   ["0830–0900","t","Hotel → Tsukiji Market","","20m train"],
+   ["0900–1000","e","Breakfast at Tsukiji Market"],
+   ["1000–1030","t","To the Imperial Gardens","","25m train"],
+   ["1030–1230","x","Imperial Gardens","Free","The East Gardens close on Mondays and Fridays; Wednesday is fine"],
+   ["1230–1315","t","To Nakamise Shopping Street","","30m train"],
+   ["1315–1545","e","Lunch and shopping on Nakamise Street"],
+   ["1545–1600","t","To Sensoji Temple","","2m walk"],
+   ["1600–1800","x","Sensoji Temple","Free"],
+   ["1800–1830","t","Walk to the sumo show","","7m walk"],
+   ["1830–1930","x","Sumo show, dinner provided","¥16,000"],
+   ["1930–2000","t","Back to hotel","","20m train"]]},
+  {n:11,date:"Thu 18 Feb",stay:"Haneda",title:"Meiji, Harajuku, Shibuya, then the airport",route:["Tokyo"],rows:[
+   ["0900–0930","t","Hotel → Meiji Shrine","","25m train"],
+   ["0930–1115","x","Meiji Shrine","Free"],
+   ["1115–1130","t","Walk to Takeshita Street","","5m walk"],
+   ["1130–1315","e","Lunch and Takeshita Street"],
+   ["1315–1330","t","To Shibuya Scramble Crossing","","10m train"],
+   ["1330–1530","x","Shibuya Scramble Crossing","Free"],
+   ["1530–1615","t","Back to hotel","","30m train"],
+   ["1615–1645","h","Check out"],
+   ["1645–1730","t","Hotel → Haneda Airport","","30m car"],
+   ["1730–1830","h","Check in for the flight","","","","C|Counters for a 00:05 flight usually open about 3 hours before, around 21:00."],
+   ["1830–0005","e","Dinner and explore Haneda Airport"]]},
+  {n:12,date:"Fri 19 Feb",stay:"Home",title:"Overnight flight to Singapore",route:["Tokyo"],rows:[
+   ["0005–0640","f","Flight Tokyo → Singapore","–","7h 35m flight"]]}
+  ];
+  /* Services to catch: ok=1 means the departure was found on a timetable. */
+  var M=[
+   {d:2,w:"Tue 9 Feb",t:"17:37",s:"Dohoku Bus, Blue Pond to Shirahige Falls",x:"Last bus 18:02 back to Biei",ok:1},
+   {d:3,w:"Wed 10 Feb",t:"09:40",s:"Bus 41, Asahikawa Station to Asahiyama Zoo",x:"2025–26 timetable",ok:0},
+   {d:3,w:"Wed 10 Feb",t:"13:10",s:"Bus 47, Zoo to Asahikawa Station",x:"2025–26 timetable",ok:0},
+   {d:5,w:"Fri 12 Feb",t:"12:09",s:"Hokuto 12, Sapporo to Hakodate",ok:1},
+   {d:5,w:"Fri 12 Feb",t:"20:43",s:"Hayate 98, Shin-Hakodate-Hokuto to Shin-Aomori",x:"Last train found",ok:1},
+   {d:6,w:"Sat 13 Feb",t:"10:37",s:"Gono Line from Kawabe",x:"Next one is 12:56; Aug 2025 timetable",ok:0},
+   {d:6,w:"Sat 13 Feb",t:"12:00",s:"Stove train to Tsugaru-Nakasato",ok:1},
+   {d:6,w:"Sat 13 Feb",t:"13:37",s:"Stove train back to Goshogawara",ok:1},
+   {d:7,w:"Sun 14 Feb",t:"09:20",s:"Hakkoda-go bus, Aomori Station to ropeway",x:"Last winter's timetable",ok:0},
+   {d:7,w:"Sun 14 Feb",t:"13:43",s:"Hakkoda-go bus, ropeway to Aomori Station",x:"Last bus 15:03",ok:1},
+   {d:8,w:"Mon 15 Feb",t:"09:10◆ or 09:31◆",s:"Hayabusa, Shin-Aomori to Sendai",x:"Otherwise 09:53",ok:0},
+   {d:9,w:"Tue 16 Feb",t:"17:32",s:"Hayabusa or Komachi, Sendai to Tokyo",ok:1}
+  ];
+  var C={f:"var(--fly)",t:"var(--travel)",e:"var(--eat)",x:"var(--see)",h:"var(--stay)"};
+  var yen=function(s){var m=/^¥([\d,]+)/.exec(s||"");return m?parseInt(m[1].replace(/,/g,""),10):0};
+  var fmt=function(n){return "¥"+n.toLocaleString("en-US")};
+  var acts=0,rail=0;
+  var chips=document.getElementById("chips"),days=document.getElementById("days");
+
+  var must=document.getElementById("must");
+  M.forEach(function(m){
+    var li=document.createElement("li");
+    li.innerHTML='<a href="#day-'+m.d+'"><span class="md">'+m.w+'</span><span class="mt'+(m.ok?'':' chk')+'">'+m.t+'</span>'+
+      '<span class="ms">'+m.s+(m.x?'<small>'+m.x+'</small>':'')+'</span></a>';
+    must.appendChild(li);
+  });
+
+  D.forEach(function(d){
+    d.total=d.rows.reduce(function(a,r){return a+yen(r[3])},0);
+    d.rail=d.rows.reduce(function(a,r){return a+(r[5]==="rail"?yen(r[3]):0)},0);
+    rail+=d.rail; acts+=d.total-d.rail;
+    var b=document.createElement("button");b.className="chip";b.type="button";b.id="chip"+d.n;
+    b.innerHTML="Day "+d.n+"<small>"+d.date.split(" ").slice(1).join(" ")+"</small>";
+    b.onclick=function(){go(d.n,true)};chips.appendChild(b);
+    var s=document.createElement("article");s.className="day";s.id="day-"+d.n;
+    var h='<button class="dayhead" type="button" aria-expanded="false" aria-controls="tl'+d.n+'">'+
+      '<span class="dnum"><small>Day</small>'+d.n+'</span>'+
+      '<span><span class="dtitle">'+d.title+'</span><span class="dmeta"><span>'+d.date+'</span>'+
+      (d.stay==="Home"?'':'<span>Sleep: '+d.stay+'</span>')+(d.fest?'<span class="fest">'+d.fest+'</span>':'')+'</span></span>'+
+      '<span class="dcost"><span class="caret">▸</span> '+(d.total?fmt(d.total):"")+'</span></button><ol class="tl" id="tl'+d.n+'">';
+    d.rows.forEach(function(r){
+      var free=r[3]==="Free", c=r[6], cat="";
+      if(c){var chk=c.charAt(0)==="C";
+        cat='<span class="catch'+(chk?' check':'')+'"><b>'+(chk?'Check':'Take')+'</b>'+c.slice(2)+'</span>'}
+      h+='<li class="row '+r[1]+'" style="--c:'+C[r[1]]+'"><span class="time">'+r[0]+'</span><span class="dot"></span>'+
+        '<span class="what">'+r[2]+(r[4]?'<em>'+r[4]+'</em>':'')+cat+'</span><span class="price'+(free?' free':'')+'">'+(r[3]||"")+'</span></li>';
+    });
+    s.innerHTML=h+'</ol>';days.appendChild(s);
+    s.querySelector(".dayhead").onclick=function(){
+      if(s.classList.contains("open")&&s.classList.contains("active")){s.classList.remove("open");this.setAttribute("aria-expanded","false")}
+      else go(d.n,false);
+    };
+  });
+  document.getElementById("acts").textContent=fmt(acts);
+  document.getElementById("rail").textContent=fmt(rail);
+
+  /* map */
+  var P={Asahikawa:[142.37,43.77,"l"],Biei:[142.47,43.59,"l"],Tomita:[142.43,43.42,"l"],Sapporo:[141.35,43.06,"r"],Otaru:[141.0,43.19,"l"],
+    Hakodate:[140.73,41.77,"r"],Aomori:[140.74,40.82,"r"],Hirosaki:[140.47,40.6,"l"],Hakkoda:[140.85,40.66,"r"],Tsugaru:[140.42,40.99,"l"],
+    Sendai:[140.87,38.27,"l"],Matsushima:[141.06,38.37,"r"],Tokyo:[139.69,35.68,"r"]};
+  var NAME={Tsugaru:"Tsugaru-Nakasato",Tomita:"Farm Tomita"};
+  var xy=function(c){var p=P[c];return [20+(p[0]-139.3)/3.5*250,20+(44.1-p[1])*70]};
+  var svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg";
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e}
+  [44,42,40,38,36].forEach(function(l){var y=20+(44.1-l)*70;
+    el("line",{x1:34,x2:300,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":"2 4"});
+    el("text",{x:0,y:y+4,fill:"var(--muted)","font-size":10,"font-family":"IBM Plex Mono, monospace"},l+"°N")});
+  var segs=[];
+  D.forEach(function(d){for(var i=0;i<d.route.length-1;i++){
+    var a=xy(d.route[i]),b=xy(d.route[i+1]);
+    segs.push({d:d.n,e:el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],"stroke-linecap":"round"})})}});
+  var pins={};
+  Object.keys(P).forEach(function(c){var p=xy(c),side=P[c][2];
+    var g={c:el("circle",{cx:p[0],cy:p[1],r:4.5,"stroke-width":2}),
+      t:el("text",{x:p[0]+(side==="r"?9:-9),y:p[1]+4,"text-anchor":side==="r"?"start":"end","font-size":11.5,"font-family":"Zen Kaku Gothic New, sans-serif"},NAME[c]||c)};
+    pins[c]=g});
+  var from=el("text",{x:150,y:12,"text-anchor":"middle","font-size":10,fill:"var(--muted)","font-family":"IBM Plex Mono, monospace"},"");
+  function paint(n){
+    var d=D[n-1];
+    segs.forEach(function(s){var on=s.d===n;
+      s.e.setAttribute("stroke",on?"var(--accent)":"var(--line)");
+      s.e.setAttribute("stroke-width",on?4:2.5);
+      if(on)svg.appendChild(s.e)});
+    Object.keys(pins).forEach(function(c){var on=d.route.indexOf(c)>-1;
+      pins[c].c.setAttribute("fill",on?"var(--accent)":"var(--surface)");
+      pins[c].c.setAttribute("stroke",on?"var(--accent)":"var(--travel)");
+      pins[c].t.setAttribute("fill",on?"var(--fg)":"var(--muted)");
+      pins[c].t.setAttribute("font-weight",on?"700":"400");
+      svg.appendChild(pins[c].c);svg.appendChild(pins[c].t)});
+    from.textContent=n===1?"Singapore → Haneda → New Chitose":n===12?"Haneda → Singapore":"";
+    svg.appendChild(from);
+    document.getElementById("mapday").textContent=n;
+  }
+  function go(n,scroll){
+    document.querySelectorAll(".day").forEach(function(s,i){
+      var on=i+1===n;s.classList.toggle("active",on);
+      if(on){s.classList.add("open");s.querySelector(".dayhead").setAttribute("aria-expanded","true")}
+    });
+    document.querySelectorAll(".chip").forEach(function(c,i){c.setAttribute("aria-current",i+1===n?"true":"false")});
+    paint(n);
+    var ch=document.getElementById("chip"+n);
+    if(ch&&ch.scrollIntoView)ch.scrollIntoView({inline:"center",block:"nearest"});
+    if(scroll)document.getElementById("day-"+n).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    try{history.replaceState(null,"","#day-"+n)}catch(e){}
+  }
+  var m=/^#day-(\d+)$/.exec(location.hash),start=m&&+m[1]>=1&&+m[1]<=12?+m[1]:1;
+  go(start,false);
+  window.addEventListener("hashchange",function(){var m=/^#day-(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=12)go(+m[1],true)});
+})();
+</script>
+</body>
+</html>
+
+</body></html>
